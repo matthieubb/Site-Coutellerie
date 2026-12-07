@@ -63,8 +63,6 @@
 <script>document.documentElement.classList.add("js")</script>
 <style>
 :root{color-scheme:dark;--bg:#0c0b0f;--card:#17151c;--ink:#faf5ee;--soft:#a8a2b0;--line:#2a2731;--acc:#ff5a2c;--yel:#ffb020;--grad:linear-gradient(120deg,#ff3d6e,#ff5a2c 45%,#ffb020);--head:color-mix(in srgb,#0c0b0f 72%,transparent)}
-@media (prefers-color-scheme:light){:root:not([data-theme=dark]){color-scheme:light;--bg:#fff8f0;--card:#ffffff;--ink:#17121a;--soft:#6a6270;--line:#eadfd2;--acc:#e8431a;--yel:#f39a00;--grad:linear-gradient(120deg,#e11d5a,#e8431a 45%,#f39a00);--head:color-mix(in srgb,#fff8f0 78%,transparent)}}
-:root[data-theme=light]{color-scheme:light;--bg:#fff8f0;--card:#ffffff;--ink:#17121a;--soft:#6a6270;--line:#eadfd2;--acc:#e8431a;--yel:#f39a00;--grad:linear-gradient(120deg,#e11d5a,#e8431a 45%,#f39a00);--head:color-mix(in srgb,#fff8f0 78%,transparent)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:84px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
@@ -107,13 +105,68 @@ nav a{text-decoration:none;color:var(--soft);font-weight:500;font-size:.95rem;pa
 nav a:hover{color:var(--ink)}
 .bar .btn{min-height:42px;padding:0 18px;font-size:.95rem}
 /* hero */
-.hero{padding:72px 0 96px}
+.hero{padding:96px 0 96px}
+.hero{position:relative}
+.xmas{position:absolute;top:14px;right:max(22px,calc((100% - 1160px) / 2 + 22px));z-index:5;display:flex;align-items:center;gap:12px;padding:10px 24px 10px 10px;border-radius:999px;background:linear-gradient(135deg,#d7192f,#a10f22);color:#fff;border:1px solid rgba(255,214,120,.65);box-shadow:0 12px 30px -10px rgba(120,0,15,.7)}
+html.js .xmas{opacity:0}
+html.js .xmas.show{opacity:1;animation:xmasIn 1.8s cubic-bezier(.16,1,.3,1) .5s backwards}
+.xmas-ico{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.16);color:#fff;font-size:1.35rem;box-shadow:inset 0 0 0 2px rgba(255,214,120,.7);animation:xmasSpin 10s linear infinite}
+.xmas-txt{font-size:1.08rem;line-height:1.3}
+.xmas strong{font-weight:700;color:#fff}
+.xmas-hours{color:#ffd678;font-weight:600;white-space:nowrap}
+@keyframes xmasIn{from{opacity:0;transform:translateX(130%)}to{opacity:1;transform:none}}
+@keyframes xmasSpin{to{transform:rotate(360deg)}}
+.xmas{overflow:visible}
+html.js .xmas.show{animation:xmasIn 1.8s cubic-bezier(.16,1,.3,1) .5s backwards,xmasGlow 3s ease-in-out 2.3s infinite}
+@keyframes xmasGlow{0%,100%{box-shadow:0 12px 30px -10px rgba(120,0,15,.7),0 0 0 0 rgba(255,214,120,0)}50%{box-shadow:0 12px 34px -8px rgba(160,0,20,.85),0 0 22px 2px rgba(255,214,120,.45)}}
+/* guirlande lumineuse */
+.xmas-lights{position:absolute;left:22px;right:22px;top:-7px;height:12px;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none}
+.xmas-lights::before{content:"";position:absolute;left:-6px;right:-6px;top:-2px;height:10px;border-bottom:1.5px solid rgba(40,80,40,.9);border-radius:0 0 50% 50%/0 0 100% 100%}
+.xmas-lights i{position:relative;width:7px;height:10px;border-radius:50% 50% 45% 45%;animation:xmasBlink 1.6s ease-in-out infinite;box-shadow:0 0 6px 1px currentColor}
+.xmas-lights i::before{content:"";position:absolute;top:-2px;left:2px;width:3px;height:3px;background:#2e5a2e;border-radius:1px}
+.xmas-lights i:nth-child(4n+1){background:#ff3b3b;color:#ff3b3b}
+.xmas-lights i:nth-child(4n+2){background:#ffd23f;color:#ffd23f}
+.xmas-lights i:nth-child(4n+3){background:#3ddc84;color:#3ddc84}
+.xmas-lights i:nth-child(4n){background:#4fc3ff;color:#4fc3ff}
+.xmas-lights i:nth-child(1){animation-delay:0.37s}
+.xmas-lights i:nth-child(2){animation-delay:0.74s}
+.xmas-lights i:nth-child(3){animation-delay:1.11s}
+.xmas-lights i:nth-child(4){animation-delay:1.48s}
+.xmas-lights i:nth-child(5){animation-delay:0.25s}
+.xmas-lights i:nth-child(6){animation-delay:0.62s}
+.xmas-lights i:nth-child(7){animation-delay:0.99s}
+.xmas-lights i:nth-child(8){animation-delay:1.36s}
+.xmas-lights i:nth-child(9){animation-delay:0.13s}
+.xmas-lights i:nth-child(10){animation-delay:0.50s}
+.xmas-lights i:nth-child(11){animation-delay:0.87s}
+.xmas-lights i:nth-child(12){animation-delay:1.24s}
+.xmas-lights i:nth-child(13){animation-delay:0.01s}
+.xmas-lights i:nth-child(14){animation-delay:0.38s}
+@keyframes xmasBlink{0%,100%{opacity:1;filter:brightness(1.2)}50%{opacity:.35;filter:brightness(.7);box-shadow:none}}
+/* neige qui tombe + reflet */
+.xmas-fx{position:absolute;inset:0;border-radius:inherit;overflow:hidden;pointer-events:none}
+.xmas-fx i{position:absolute;top:-14px;color:rgba(255,255,255,.75);font-style:normal;line-height:1;animation:xmasSnow 4s linear infinite}
+.xmas-fx i:nth-child(1){left:6%;animation-duration:3.2s;animation-delay:-0.0s;font-size:0.55rem}
+.xmas-fx i:nth-child(2){left:17%;animation-duration:3.9s;animation-delay:-0.9s;font-size:0.73rem}
+.xmas-fx i:nth-child(3){left:29%;animation-duration:4.6s;animation-delay:-1.8s;font-size:0.91rem}
+.xmas-fx i:nth-child(4){left:40%;animation-duration:5.3s;animation-delay:-2.7s;font-size:0.55rem}
+.xmas-fx i:nth-child(5){left:52%;animation-duration:3.2s;animation-delay:-3.6s;font-size:0.73rem}
+.xmas-fx i:nth-child(6){left:63%;animation-duration:3.9s;animation-delay:-0.5s;font-size:0.91rem}
+.xmas-fx i:nth-child(7){left:74%;animation-duration:4.6s;animation-delay:-1.4s;font-size:0.55rem}
+.xmas-fx i:nth-child(8){left:85%;animation-duration:5.3s;animation-delay:-2.3s;font-size:0.73rem}
+.xmas-fx i:nth-child(9){left:95%;animation-duration:3.2s;animation-delay:-3.2s;font-size:0.91rem}
+@keyframes xmasSnow{0%{transform:translateY(0) rotate(0);opacity:0}15%{opacity:.9}100%{transform:translateY(80px) rotate(200deg);opacity:0}}
+.xmas-fx::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.28) 50%,transparent 65%);transform:translateX(-130%);animation:xmasShine 5s ease-in-out 2.5s infinite}
+@keyframes xmasShine{0%{transform:translateX(-130%)}35%,100%{transform:translateX(130%)}}
+.xmas-ico,.xmas-txt,.xmas-tree{position:relative;z-index:1}
+.xmas-tree{font-size:1.5rem;line-height:1;margin-left:2px;transform-origin:50% 90%;animation:xmasSway 2.8s ease-in-out infinite}
+@keyframes xmasSway{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:56px;align-items:center}
 .pill{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border:1px solid var(--line);border-radius:999px;background:var(--card);font-size:.88rem;font-weight:500;margin-bottom:22px}
 .pill b{color:var(--yel)}
 .hero h1{font-size:clamp(3rem,7.4vw,6rem);font-weight:800;margin-bottom:24px}
 .hero h1 span{display:block}
-.hero p{color:var(--soft);font-size:1.1rem;max-width:56ch;margin-bottom:28px}
+.hero p{color:var(--soft);font-size:1.1rem;max-width:56ch;margin-bottom:28px;text-align:justify}
 .hero small{display:block;margin-top:18px;color:var(--soft);font-size:.88rem}
 .visual{border-radius:32px;aspect-ratio:1162/1330;overflow:hidden;background:#111;box-shadow:0 30px 80px -24px rgba(255,90,44,.55)}
 .visual img{display:block;width:100%;height:100%;object-fit:cover;object-position:center top}
@@ -129,6 +182,24 @@ nav a:hover{color:var(--ink)}
 .card p{margin:0;font-size:.95rem;opacity:.92}
 .card h3{font-size:1.45rem}
 .card:hover{transform:translateY(-6px);box-shadow:0 20px 40px -18px rgba(0,0,0,.5)}
+.card{position:relative;overflow:hidden}
+.card::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.22) 50%,transparent 70%);transform:translateX(-120%);transition:transform .8s ease;pointer-events:none}
+.card:hover::after{transform:translateX(120%)}
+.card:hover{transform:translateY(-6px) scale(1.02)}
+html.js .grid .card{opacity:0}
+html.js .reveal.in .grid .card{opacity:1;animation:cardIn .75s cubic-bezier(.2,1.3,.35,1) backwards}
+html.js .reveal.in .grid .card:nth-child(1){animation-delay:0.15s}
+html.js .reveal.in .grid .card:nth-child(2){animation-delay:0.24s}
+html.js .reveal.in .grid .card:nth-child(3){animation-delay:0.33s}
+html.js .reveal.in .grid .card:nth-child(4){animation-delay:0.42s}
+html.js .reveal.in .grid .card:nth-child(5){animation-delay:0.51s}
+html.js .reveal.in .grid .card:nth-child(6){animation-delay:0.60s}
+html.js .reveal.in .grid .card:nth-child(7){animation-delay:0.69s}
+html.js .reveal.in .grid .card:nth-child(8){animation-delay:0.78s}
+html.js .reveal.in .grid .card:nth-child(odd){animation-name:cardInL}
+html.js .reveal.in .grid .card:nth-child(even){animation-name:cardInR}
+@keyframes cardInL{from{opacity:0;transform:translateX(-120px);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
+@keyframes cardInR{from{opacity:0;transform:translateX(120px);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
 .warm{background:linear-gradient(135deg,#ff3d6e,#ff5a2c 55%,#ff8a1f)}
 .violet{background:linear-gradient(135deg,#6a3df0,#2a1a7a)}
 /* avis */
@@ -149,7 +220,30 @@ html.js .reveal.in .rev:hover{transform:translateY(-6px)}
 .reveal.in .rev:nth-child(4){transition-delay:.36s}
 /* services */
 .services{display:grid;gap:14px;max-width:640px;margin:0 auto}
-.services .box{padding:28px}
+.services .box{padding:28px;position:relative;overflow:hidden;transition:transform .35s ease,border-color .35s ease,box-shadow .35s ease}
+.services .box::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--grad);transform:scaleY(0);transform-origin:top;transition:transform .45s ease}
+.services .box::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,color-mix(in srgb,var(--acc) 14%,transparent) 50%,transparent 70%);transform:translateX(-120%);transition:transform .8s ease;pointer-events:none}
+.services .box:hover{transform:translateY(-6px);border-color:var(--acc);box-shadow:0 0 0 1px var(--acc),0 18px 50px -14px color-mix(in srgb,var(--acc) 60%,transparent)}
+.services .box:hover::before{transform:scaleY(1)}
+.services .box:hover::after{transform:translateX(120%)}
+.services .box h3{transition:color .3s ease}
+.services .box:hover h3{color:var(--acc)}
+html.js .services .box{opacity:0}
+html.js .reveal.in .services .box{opacity:1}
+html.js .reveal.in .services .box{animation:svcIn .9s cubic-bezier(.2,1.25,.35,1) backwards}
+html.js .reveal.in .services .box:nth-child(1){animation-delay:.25s}
+html.js .reveal.in .services .box:nth-child(2){animation-delay:.5s}
+html.js .reveal.in .services .box:nth-child(3){animation-delay:.75s}
+html.js .reveal.in .services .box:nth-child(odd){animation-name:svcInL}
+html.js .reveal.in .services .box:nth-child(even){animation-name:svcInR}
+html.js .reveal.in .services .box::after{animation:svcShine 1.1s ease backwards}
+html.js .reveal.in .services .box:nth-child(1)::after{animation-delay:.9s}
+html.js .reveal.in .services .box:nth-child(2)::after{animation-delay:1.15s}
+html.js .reveal.in .services .box:nth-child(3)::after{animation-delay:1.4s}
+html.js .reveal.in .services .box:hover::after{animation:none}
+@keyframes svcInL{from{opacity:0;transform:translateX(-80px) scale(.9);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+@keyframes svcInR{from{opacity:0;transform:translateX(80px) scale(.9);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+@keyframes svcShine{from{transform:translateX(-120%)}to{transform:translateX(120%)}}
 .services h3{font-size:1.6rem}
 .services p{color:var(--soft);margin:10px 0 0}
 /* boutique */
@@ -172,6 +266,29 @@ summary::-webkit-details-marker{display:none}
 summary::after{content:"+";flex:none;font-size:1.6rem;line-height:1;color:var(--acc);transition:transform .3s ease}
 details[open] summary::after{transform:rotate(45deg)}
 details p{padding:0 24px 20px;margin:0;color:var(--soft)}
+/* FAQ dynamique */
+.faq details{position:relative;overflow:hidden;transition:background .3s ease,border-color .3s ease,box-shadow .3s ease,transform .3s ease}
+.faq details::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--grad);transform:scaleY(0);transform-origin:top;transition:transform .4s ease}
+.faq details:hover{border-color:var(--acc);transform:translateX(6px);box-shadow:0 14px 40px -18px color-mix(in srgb,var(--acc) 55%,transparent)}
+.faq details:hover::before,.faq details[open]::before{transform:scaleY(1)}
+.faq details[open]{border-color:color-mix(in srgb,var(--acc) 60%,var(--line))}
+.faq summary{transition:color .25s ease}
+.faq details:hover summary,.faq details[open] summary{color:var(--acc)}
+.faq summary::after{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:color-mix(in srgb,var(--acc) 14%,transparent);transition:transform .35s cubic-bezier(.2,1.4,.4,1),background .3s ease,color .3s ease}
+.faq details:hover summary::after{transform:scale(1.15)}
+.faq details[open] summary::after{transform:rotate(135deg);background:var(--acc);color:#fff}
+.faq details[open] p{animation:faqOpen .45s ease both}
+@keyframes faqOpen{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
+html.js .faq details{opacity:0}
+html.js .reveal.in .faq details{opacity:1;animation:faqIn .7s cubic-bezier(.2,1.25,.35,1) backwards}
+html.js .reveal.in .faq details:nth-child(1){animation-delay:.1s}
+html.js .reveal.in .faq details:nth-child(2){animation-delay:.25s}
+html.js .reveal.in .faq details:nth-child(3){animation-delay:.4s}
+html.js .reveal.in .faq details:nth-child(4){animation-delay:.55s}
+html.js .reveal.in .faq details:nth-child(odd){animation-name:faqInL}
+html.js .reveal.in .faq details:nth-child(even){animation-name:faqInR}
+@keyframes faqInL{from{opacity:0;transform:translateX(-70px);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
+@keyframes faqInR{from{opacity:0;transform:translateX(70px);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
 /* mentions */
 .legal{max-width:820px;margin:14px auto 0;border:0;border-radius:0;text-align:left}
 .legal[open]{background:none}
@@ -199,6 +316,8 @@ html.js .reveal.in{opacity:1;transform:none}
 @media (max-width:820px){
 section{padding:70px 0}
 .hero{padding:44px 0 70px}
+.hero{padding-top:132px}
+.xmas{top:12px;left:14px;right:14px;border-radius:18px}
 .hero .wrap{grid-template-columns:minmax(0,1fr)}
 .visual{aspect-ratio:1162/1330}
 nav{display:none}
@@ -215,7 +334,7 @@ footer{padding-bottom:calc(110px + env(safe-area-inset-bottom,0px))}
 @media (prefers-reduced-motion:reduce){
 *,*::before,*::after{animation:none!important;transition:none!important}
 html{scroll-behavior:auto}
-html.js .reveal,html.js .rev{opacity:1;transform:none}
+html.js .reveal,html.js .rev,html.js .services .box,html.js .grid .card,html.js .xmas,html.js .faq details{opacity:1;transform:none}
 }
 </style>
 </head>
@@ -230,8 +349,8 @@ html.js .reveal,html.js .rev{opacity:1;transform:none}
     <nav aria-label="Navigation principale">
       <ul>
         <li><a href="#collections">Couteaux</a></li>
-        <li><a href="#avis">Avis</a></li>
         <li><a href="#services">Services</a></li>
+        <li><a href="#avis">Avis</a></li>
         <li><a href="#boutique">Boutique</a></li>
         <li><a href="#faq">FAQ</a></li>
       </ul>
@@ -243,11 +362,19 @@ html.js .reveal,html.js .rev{opacity:1;transform:none}
 <main id="contenu">
 
 <section class="hero">
+  <!-- Bandeau fêtes de fin d'année : à retirer après le 24 décembre -->
+  <aside class="xmas" aria-label="Horaires des fêtes">
+    <span class="xmas-lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+    <span class="xmas-fx" aria-hidden="true"><i>❄</i><i>❄</i><i>❄</i><i>❄</i><i>❄</i><i>❄</i><i>❄</i><i>❄</i><i>❄</i></span>
+    <span class="xmas-ico" aria-hidden="true">❄</span>
+    <span class="xmas-txt"><strong>Ouvert tous les jours jusqu'au 24 décembre</strong> <span class="xmas-hours">de 10h à 19h</span></span>
+    <span class="xmas-tree" aria-hidden="true">🎄</span>
+  </aside>
   <div class="wrap">
     <div>
       <span class="pill"><b aria-hidden="true">★</b> 4,1 · 52 avis Google · Toulouse centre</span>
       <h1><span>Coutellerie</span> <span class="grad">des Capitouls</span></h1>
-      <p>Installée au cœur de Toulouse depuis 1995, la Coutellerie des Capitouls est aujourd'hui la seule coutellerie généraliste de la ville. Couteaux de cuisine, de table, de poche, pièces d'exception, chacun y trouve la lame qui lui faut. La boutique assure aussi l'aiguisage, pour que vos couteaux vous accompagnent longtemps.</p>
+      <p>Installée au cœur de Toulouse depuis 1995, la Coutellerie des Capitouls est aujourd'hui la seule coutellerie généraliste de la ville. Couteaux de cuisine, de table, de poche, pièces d'exception… chacun y trouve la lame qui lui faut.</p>
       <div class="btns">
         <a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=Coutellerie+des+Capitouls+2+Rue+John-Fitzgerald+Kennedy+31000+Toulouse">Itinéraire vers la boutique</a>
         <a class="btn ghost" href="#collections">Voir les couteaux</a>
@@ -283,6 +410,24 @@ html.js .reveal,html.js .rev{opacity:1;transform:none}
   </div>
 </section>
 
+<section id="services" class="reveal">
+  <div class="wrap center">
+    <div class="head">
+      <span class="eyebrow">Services</span>
+      <h2>Nos services</h2>
+    </div>
+    <div class="services">
+      <article class="box"><h3>Gravure sur lame</h3><p>Gravure uniquement sur des couteaux de poche.</p></article>
+      <article class="box"><h3>Affûtage de couteaux</h3><p>Pour particuliers, hors mois de décembre.</p></article>
+      <article class="box"><h3>Chromage de lame</h3></article>
+    </div>
+    <p class="intro" style="margin-top:28px">Pour connaître les délais et les tarifs, appelez la boutique ou passez nous voir.</p>
+    <div class="btns" style="justify-content:center">
+      <a class="btn" href="tel:+33561121712">Appeler le <span class="nowrap">05 61 12 17 12</span></a>
+    </div>
+  </div>
+</section>
+
 <section id="avis" class="reveal">
   <div class="wrap">
     <div class="head" style="margin-bottom:0">
@@ -302,22 +447,6 @@ html.js .reveal,html.js .rev{opacity:1;transform:none}
   </div>
 </section>
 
-<section id="services" class="reveal">
-  <div class="wrap center">
-    <div class="head">
-      <span class="eyebrow">Services</span>
-      <h2>Nos services</h2>
-    </div>
-    <div class="services">
-      <article class="box"><h3>Affûtage de couteaux</h3><p>Pour particuliers, hors mois de décembre.</p></article>
-      <article class="box"><h3>Chromage de lame</h3></article>
-    </div>
-    <p class="intro" style="margin-top:28px">Pour connaître les délais et les tarifs, appelez la boutique ou passez nous voir.</p>
-    <div class="btns" style="justify-content:center">
-      <a class="btn" href="tel:+33561121712">Appeler le <span class="nowrap">05 61 12 17 12</span></a>
-    </div>
-  </div>
-</section>
 
 <section id="boutique" class="reveal">
   <div class="wrap">
@@ -423,14 +552,29 @@ html.js .reveal,html.js .rev{opacity:1;transform:none}
   document.querySelectorAll('a[href="#mentions"]').forEach(a => a.addEventListener("click", () => { legal.open = true; }));
   window.addEventListener("hashchange", openLegal); openLegal();
 
+  // Bandeau des fêtes : rejoue son arrivée à chaque retour en haut de page
+  const xmas = document.querySelector(".xmas");
+  if (xmas) {
+    if (reduce) xmas.classList.add("show");
+    else {
+      const top = () => xmas.classList.toggle("show", window.scrollY < 160);
+      window.addEventListener("scroll", top, {passive: true}); top();
+    }
+  }
+
   const items = document.querySelectorAll(".reveal");
   if ("IntersectionObserver" in window && !reduce) {
     const io = new IntersectionObserver(entries => {
       entries.forEach(e => {
+        const replay = e.target.id === "services" || e.target.id === "avis" || e.target.id === "collections" || e.target.id === "faq";
         if (e.isIntersecting) {
           e.target.classList.add("in");
           if (e.target.id === "avis") runCount();
-          io.unobserve(e.target);
+          if (!replay) io.unobserve(e.target);
+        } else if (replay && e.target.classList.contains("in")) {
+          // section sortie de l'écran : on la réinitialise pour rejouer l'animation au prochain passage
+          e.target.classList.remove("in");
+          if (e.target.id === "avis") counted = false;
         }
       });
     }, {threshold: 0.12, rootMargin: "0px 0px -40px 0px"});
